@@ -1,0 +1,33 @@
+filters:
+  and:
+    - categories.contains(link("Thinking Models"))
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Name
+  note.created:
+    displayName: Created
+  note.source:
+    displayName: Source
+  note.topics:
+    displayName: Topics
+views:
+  - type: table
+    name: All Models
+    order:
+      - file.name
+      - created
+      - source
+      - topics
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: By Topic
+    filters:
+      and:
+        - list(topics).contains(this)
+    order:
+      - file.name
+      - created
+      - source
